@@ -262,6 +262,38 @@ footer{padding:40px 0 60px;color:var(--lead);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16px}
 
+/* newsletter (7 Dec 2026): double opt-in, shown only when the server can send mail */
+.nl{max-width:780px;margin:0 auto;padding:44px 28px 38px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.nl-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-bottom:4px}
+.nl-art img{width:58px;height:58px;object-fit:contain}
+.nl-art img.l{width:104px;height:104px;animation:bob 5s ease-in-out infinite}
+.nl h2{font-size:clamp(30px,4.4vw,46px)}
+.nl .lead{margin:0 auto;text-align:center}
+.nl form{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:8px}
+.nl-exams{display:flex;gap:6px;padding:4px;border-radius:18px;background:var(--brandSoft);width:100%}
+.nl-exams button{flex:1;border:0;background:none;font:800 15px var(--ui);color:var(--ink2);min-height:44px;border-radius:14px;cursor:pointer;transition:background .25s,color .25s}
+.nl-exams button[aria-checked="true"]{background:var(--brandFill);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--brandFill) 65%,#000)}
+.nl-row{display:flex;gap:10px;width:100%}
+.nl-row input{flex:1;min-width:0;min-height:54px;padding:0 18px;border-radius:999px;border:2px solid var(--rule);background:var(--glass2);color:var(--ink);font:600 17px var(--ui);box-shadow:inset 0 2px 0 var(--rule)}
+.nl-row input::placeholder{color:var(--lead)}
+.nl-row input:focus{outline:none;border-color:var(--brand)}
+.nl-row input[aria-invalid="true"]{border-color:var(--redInk)}
+.pill.brand{background:var(--brandFill);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--brandFill) 65%,#000);min-height:54px}
+.pill.brand[disabled]{opacity:.7;cursor:default}
+.nl-small{margin:0;font-size:14px;color:var(--lead);font-weight:600;max-width:440px}
+.nl-small a{color:var(--ink2)}
+.nl-err{margin:0;font-size:15px;font-weight:700;color:var(--redInk)}
+.nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nl-done{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:460px;animation:nl-in .45s ease-out}
+.nl-done .tick{width:64px;height:64px;border-radius:50%;background:var(--green);box-shadow:0 5px 0 var(--greenEdge);display:grid;place-items:center;margin-bottom:6px}
+.nl-done .tick svg{width:30px;height:30px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nl-done h3{font-size:30px}
+.nl-done p{margin:0;color:var(--ink2)}
+.nl-done button{border:0;background:none;color:var(--brandInk);font:800 15px var(--ui);cursor:pointer;min-height:44px;padding:0 10px}
+.nl [hidden]{display:none!important}
+@keyframes nl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:560px){.nl{padding:36px 18px 30px}.nl-exams span{display:none}.nl-row{flex-direction:column}.nl-row .pill{width:100%}}
+
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.25,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -482,6 +514,37 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
   </div>
 </section>
 
+<section id="news" style="padding-top:20px" hidden>
+  <div class="wrap">
+    <div class="card nl reveal">
+      <div class="nl-art" aria-hidden="true"><img src="img/v24/book.webp" alt=""><img class="l" src="img/v24/lozzy.webp" alt=""><img src="img/v24/pen.webp" alt=""></div>
+      <span class="kicker">Newsletter</span>
+      <h2 data-t="nl_h">Exam tips in your inbox</h2>
+      <p class="lead" data-t="nl_sub">About twice a month: one tip you can use the same day, a new practice task and Lozenge news. Never spam.</p>
+      <form id="nl-form" novalidate>
+        <div class="nl-exams" role="radiogroup" aria-label="Your exam">
+          <button type="button" role="radio" aria-checked="false" data-exam="b1">B1<span> Preliminary</span></button>
+          <button type="button" role="radio" aria-checked="true" data-exam="b2">B2<span> First</span></button>
+          <button type="button" role="radio" aria-checked="false" data-exam="c1">C1<span> Advanced</span></button>
+        </div>
+        <div class="nl-row">
+          <input id="nl-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com" aria-label="Email address" maxlength="254">
+          <button class="pill brand" type="submit" data-t="nl_btn">Subscribe</button>
+        </div>
+        <input class="nl-hp" id="nl-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="nl-err" id="nl-err" role="alert" hidden></p>
+        <p class="nl-small" data-t="nl_small">We'll email you a link to confirm first. Every email has a one-click unsubscribe. <a href="privacy.html#newsletter">How we use your address</a></p>
+      </form>
+      <div class="nl-done" id="nl-done" hidden>
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 data-t="nl_done_h">Check your inbox</h3>
+        <p id="nl-done-p"></p>
+        <button type="button" id="nl-again" data-t="nl_again">Use a different address</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="end">
   <div class="wrap">
     <div class="card reveal">
@@ -541,6 +604,8 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
     q4:"Jak přesné je skóre?", a4:"Zkušební testy se převádějí podle tabulek, které Cambridge zveřejňuje pro cvičné testy, takže škála je stejná. Pořád je to ale odhad z cvičných testů.",
     q5:"Co se děje s mými texty a hlasem?", a5:"Text se pošle AI lektorovi, jen když souhlasíš, a hlas jde ke službě jen během procvičování mluvení. Zásady ochrany soukromí uvádějí každou službu jménem.",
     q6:"Je verze pro Android?", a6:"Ano. Lozenge je na Google Play pro telefony a tablety s Androidem a v App Storu pro iPhone a iPad. Jeden účet drží tvůj pokrok na obou.",
+    nl_h:"Tipy ke zkoušce do mailu", nl_sub:"Zhruba dvakrát za měsíc: jeden tip, který použiješ hned, nová úloha na procvičení a novinky z Lozenge. Žádný spam.",
+    nl_btn:"Odebírat", nl_small:"Nejdřív ti pošleme odkaz pro potvrzení. Každý e-mail jde odhlásit jedním klepnutím. <a href=\"privacy.html#newsletter\">Jak adresu používáme</a>", nl_done_h:"Mrkni do schránky", nl_again:"Použít jinou adresu",
     end_h:"Tvoje zkouška má datum. Začni dnes.", end_web:"Koupit Plus na webu",
     privacy:"Ochrana soukromí", terms:"Obchodní podmínky", refunds:"Vrácení peněz", contact:"Kontakt", webapp:"Webová verze", indep:"Lozenge je nezávislá aplikace, není spojená s Cambridge University Press & Assessment. © 2026"
   };
@@ -661,6 +726,53 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
   addEventListener("scroll", function () { bar.classList.toggle("on", scrollY > 10); }, { passive: true });
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" }) : null;
   document.querySelectorAll(".reveal").forEach(function (el) { if (io) io.observe(el); else el.classList.add("in"); });
+
+  /* newsletter: the section appears only when the server says mail can go out */
+  (function () {
+    var F = "https://nnslmfuoswqxltjqgvzg.supabase.co/functions/v1/newsletter";
+    var sec = document.getElementById("news"), form = document.getElementById("nl-form"), email = document.getElementById("nl-email");
+    var err = document.getElementById("nl-err"), done = document.getElementById("nl-done"), btn = form.querySelector("button[type=submit]");
+    var exam = "b2";
+    var cs = function () { return lang === "cs" || /^(cs|sk)/i.test(navigator.language || ""); };
+    var T = function (en, c) { return lang === "cs" ? c : en; };
+    var call = function (body) {
+      return fetch(F, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
+    };
+    call({ action: "status" }).then(function (j) {
+      if (!j.ready && !/[?&]nl=1/.test(location.search)) return;
+      sec.hidden = false; if (io) io.observe(sec.querySelector(".reveal")); else sec.querySelector(".reveal").classList.add("in");
+    }).catch(function () {});
+    form.querySelectorAll("[data-exam]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        exam = b.getAttribute("data-exam");
+        form.querySelectorAll("[data-exam]").forEach(function (x) { x.setAttribute("aria-checked", String(x === b)); });
+      });
+    });
+    var show = function (m) { err.textContent = m; err.hidden = !m; email.setAttribute("aria-invalid", String(!!m)); };
+    email.addEventListener("input", function () { if (!err.hidden) show(""); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { show(T("That doesn't look like an email address.", "Tohle nevypadá jako e-mailová adresa.")); email.focus(); return; }
+      show(""); btn.disabled = true; var label = btn.innerHTML; btn.textContent = T("Sending…", "Posílám…");
+      call({ action: "subscribe", email: v, exam: exam, lang: cs() ? "cs" : "en", source: "website", hp: document.getElementById("nl-hp").value })
+        .then(function (j) {
+          if (j.ok) {
+            var b = document.createElement("b"); b.textContent = v; var p = document.getElementById("nl-done-p");
+            p.textContent = T("We've sent a confirmation link to ", "Poslali jsme odkaz pro potvrzení na "); p.appendChild(b);
+            p.appendChild(document.createTextNode(T(". Tap it and you're in. Can't see it? Look in Promotions or Spam.", ". Klepni na něj a je to. Nevidíš ho? Mrkni do Promoakcí nebo spamu.")));
+            form.hidden = true; done.hidden = false; return;
+          }
+          show(j.error === "email" ? T("That doesn't look like an email address.", "Tohle nevypadá jako e-mailová adresa.")
+            : j.error === "rate" ? T("Too many tries from here. Please try again in an hour.", "Odsud už bylo moc pokusů. Zkus to prosím za hodinu.")
+            : T("Something went wrong on our side. Please try again in a minute.", "Něco se u nás pokazilo. Zkus to prosím za minutu."));
+        })
+        .catch(function () { show(T("You seem to be offline. Check your connection and try again.", "Vypadá to, že nejsi online. Zkontroluj připojení a zkus to znovu.")); })
+        .then(function () { btn.disabled = false; btn.innerHTML = label; });
+    });
+    document.getElementById("nl-again").addEventListener("click", function () { done.hidden = true; form.hidden = false; email.value = ""; email.focus(); });
+  })();
 
   apply(); draw();
 })();

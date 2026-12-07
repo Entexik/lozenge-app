@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lozenge newsletter</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/icon.png">
+<meta name="theme-color" content="#EEF0FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060716" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@500..800&display=swap">
+<style>
+:root{
+  --ground:#EEF0FF; --ink:#0B0F2E; --ink2:#3A4168; --lead:#5C6489; --rule:rgba(64,80,180,.14);
+  --glass:rgba(255,255,255,.66); --edge:rgba(255,255,255,.9);
+  --brand:#4457FF; --brandFill:#4457FF; --brandInk:#2B3AD6; --green:#14B87A; --greenEdge:#0C9A63; --amber:#FFB01F;
+  --shadow:0 30px 60px -32px rgba(40,52,160,.45);
+  --display:"Bricolage Grotesque","Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;
+  --ui:"Plus Jakarta Sans",ui-sans-serif,-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#060716; --ink:#F3F4FF; --ink2:#C6CBEC; --lead:#8E96C2; --rule:rgba(255,255,255,.1);
+  --glass:rgba(40,48,106,.5); --edge:rgba(255,255,255,.14);
+  --brand:#7B8CFF; --brandFill:#3F50E0; --brandInk:#B0BBFF; --shadow:0 30px 60px -30px rgba(0,0,0,.9);
+}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:500 17px/1.55 var(--ui);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;min-height:100dvh}
+:focus-visible{outline:3px solid #FFD45C;outline-offset:3px;border-radius:12px}
+.orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;border-radius:50%;filter:blur(10px);opacity:.75}
+.orbs i:nth-child(1){width:560px;height:560px;left:-220px;top:-180px;background:radial-gradient(circle,rgba(68,87,255,.38),transparent 66%)}
+.orbs i:nth-child(2){width:520px;height:520px;right:-220px;bottom:-200px;background:radial-gradient(circle,rgba(18,181,201,.22),transparent 66%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 24px/1 var(--display);letter-spacing:-.05em;margin-bottom:22px}
+.logo img{width:36px;height:36px;border-radius:10px}
+.card{width:100%;max-width:460px;background:var(--glass);border:1px solid var(--edge);border-radius:30px;box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:36px 26px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.art{width:120px;height:120px;object-fit:contain;margin-bottom:4px;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+h1{font:800 clamp(28px,7vw,34px)/1.08 var(--display);letter-spacing:-.035em;margin:0}
+p{margin:0;color:var(--ink2)}
+p b{color:var(--ink)}
+.btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-top:10px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:999px;font:800 17px var(--ui);text-decoration:none;border:0;cursor:pointer;transition:transform .16s ease-out}
+.pill:active{transform:translateY(4px)}
+.pill.brand{background:var(--brandFill);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--brandFill) 65%,#000)}
+.pill.ghost{background:none;color:var(--brandInk);min-height:44px}
+.pill[disabled]{opacity:.7;cursor:default}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--rule);border-top-color:var(--brand);animation:sp .9s linear infinite;margin:10px 0}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fade{animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{margin-top:22px;font-size:13px;color:var(--lead);text-align:center}
+footer a{color:var(--ink2);font-weight:700;text-decoration:none;margin:0 8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i></div>
+<a class="logo" href="./"><img src="img/icon.png" alt="">lozenge</a>
+<main class="card" id="card" aria-live="polite"><div class="spin" aria-hidden="true"></div></main>
+<footer><a href="./">lozenge.online</a><a href="privacy.html#newsletter" id="priv">Privacy</a></footer>
+<script>
+(function () {
+  /* Links from newsletter mails land here: ?c=<token> confirms by itself, ?u=<token> asks before unsubscribing
+     (mail scanners open every link, and nobody should drop off the list because of a scanner). */
+  var F = "https://nnslmfuoswqxltjqgvzg.supabase.co/functions/v1/newsletter";
+  var cs = /^(cs|sk)/i.test(navigator.language || "");
+  if (cs) { document.documentElement.lang = "cs"; document.getElementById("priv").textContent = "Ochrana soukromí"; }
+  var T = function (en, c) { return cs ? c : en; };
+  var q = new URLSearchParams(location.search), c = q.get("c"), u = q.get("u");
+  var card = document.getElementById("card");
+  if (!c && !u) { location.replace("./#news"); return; }
+  var again = location.href;
+  history.replaceState(null, "", location.pathname);           // keep the token out of the address bar and history
+
+  var call = function (body) {
+    return fetch(F, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
+  };
+  var el = function (tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  function show(o) {
+    card.innerHTML = ""; card.classList.remove("fade"); void card.offsetWidth; card.classList.add("fade");
+    var img = el("img", "", "art"); img.src = "img/v24/" + (o.art || "lozzy.webp"); img.alt = ""; card.appendChild(img);
+    card.appendChild(el("h1", o.h));
+    if (o.p) { var p = el("p"); p.textContent = o.p; if (o.email) { p.appendChild(document.createTextNode(" ")); p.appendChild(el("b", o.email)); } card.appendChild(p); }
+    if (o.btns) {
+      var box = el("div", "", "btns");
+      o.btns.forEach(function (b) {
+        var x = el(b.href ? "a" : "button", b.t, "pill " + (b.ghost ? "ghost" : "brand"));
+        if (b.href) x.href = b.href; else { x.type = "button"; x.addEventListener("click", function () { x.disabled = true; b.go(); }); }
+        box.appendChild(x);
+      });
+      card.appendChild(box);
+      var first = box.querySelector(".pill"); if (first && !o.noFocus) first.focus({ preventScroll: true });
+    }
+  }
+  var oops = function () { show({ art: "lozzy.webp", h: T("Something went wrong", "Něco se pokazilo"), p: T("We couldn't reach our server. Check your connection and try again.", "Nepodařilo se spojit se serverem. Zkontroluj připojení a zkus to znovu."), btns: [{ t: T("Try again", "Zkusit znovu"), go: function () { location.replace(again); } }] }); };
+  var home = { t: T("Back to Lozenge", "Zpět na Lozenge"), href: "./", ghost: true };
+  var subscribeAgain = { t: T("Subscribe again", "Přihlásit se znovu"), href: "./#news" };
+
+  if (c) {
+    call({ action: "confirm", token: c }).then(function (j) {
+      if (j.ok) return show({ art: "lozzy-wink.webp", h: j.already ? T("You're already in", "Už jsi v seznamu") : T("You're subscribed!", "Odebíráš!"),
+        p: T("Exam tips will come to", "Tipy ke zkoušce budou chodit na") , email: j.email + ".",
+        btns: [{ t: T("Practise now", "Procvičovat"), href: "links" }, home] });
+      if (j.error === "expired") return show({ h: T("This link has expired", "Odkaz už vypršel"), p: T("Confirmation links work for 7 days. Sign up again and we'll send you a new one.", "Odkaz pro potvrzení platí 7 dní. Přihlas se znovu a pošleme ti nový."), btns: [subscribeAgain, home] });
+      show({ h: T("This link doesn't work", "Tenhle odkaz nefunguje"), p: T("It may have been copied only in part. Sign up again and we'll send you a fresh one.", "Možná se zkopíroval jen kus. Přihlas se znovu a pošleme ti nový."), btns: [subscribeAgain, home] });
+    }).catch(oops);
+    return;
+  }
+
+  function unsubscribed(email) {
+    show({ h: T("You're unsubscribed", "Odhlášeno"), p: T("We won't send any more newsletters to", "Na tuhle adresu už žádný newsletter nepošleme:"), email: email + ".",
+      btns: [{ t: T("I changed my mind", "Rozmyslel(a) jsem si to"), go: function () {
+        call({ action: "resubscribe", token: u }).then(function (j) {
+          if (j.ok) return show({ art: "lozzy-wink.webp", h: T("Welcome back!", "Vítej zpátky!"), p: T("You're on the list again:", "Jsi zase v seznamu:"), email: j.email + ".", btns: [home] });
+          oops();
+        }).catch(oops);
+      } }, home], noFocus: true });
+  }
+  show({ h: T("Unsubscribe from the newsletter?", "Odhlásit newsletter?"), p: T("You'll stop getting exam tips and news from Lozenge. Your app account isn't affected.", "Přestanou ti chodit tipy ke zkoušce a novinky z Lozenge. Účtu v aplikaci se to nijak nedotkne."),
+    btns: [{ t: T("Unsubscribe", "Odhlásit"), go: function () {
+      call({ action: "unsubscribe", token: u }).then(function (j) {
+        if (j.ok) return unsubscribed(j.email);
+        if (j.status === 404 || j.status === 400) return show({ h: T("This link doesn't work", "Tenhle odkaz nefunguje"), p: T("It may have been copied only in part. Write to support@lozenge.online and we'll take you off the list by hand.", "Možná se zkopíroval jen kus. Napiš na support@lozenge.online a odhlásíme tě ručně."), btns: [home] });
+        oops();
+      }).catch(oops);
+    } }, { t: T("Keep me subscribed", "Chci dál odebírat"), href: "./", ghost: true }] });
+})();
+</script>
+</body>
+</html>
