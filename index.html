@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lozenge · Cambridge B1, B2 and C1 exam prep</title>
+<title>Lozenge · Cambridge B1, B2, C1 and C2 exam prep</title>
 <link rel="canonical" href="https://lozenge.online/">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<meta name="description" content="Pass your Cambridge exam. Ten-minute lessons, timed mock tests scored on the Cambridge English Scale, and AI tips for Writing and Speaking practice. B1 Preliminary, B2 First and C1 Advanced.">
+<meta name="description" content="Pass your Cambridge exam. Ten-minute lessons, timed mock tests scored on the Cambridge English Scale, and AI tips for Writing and Speaking practice. B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency.">
 <meta property="og:title" content="Lozenge · Pass your Cambridge exam">
-<meta property="og:description" content="Ten-minute lessons, timed mock tests and AI practice tips for B1, B2 and C1.">
+<meta property="og:description" content="Ten-minute lessons, timed mock tests and AI practice tips for B1, B2, C1 and C2.">
 <meta property="og:image" content="https://lozenge.online/img/shots/01-home.jpg">
 <meta property="og:url" content="https://lozenge.online/">
 <meta name="twitter:card" content="summary_large_image">
@@ -98,6 +98,7 @@ h2{font-size:clamp(34px,5.4vw,58px)}
 .hero h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.14em;border-radius:.1em;background:#FFD45C;z-index:-1}
 .exams{display:flex;flex-wrap:wrap;gap:8px}
 .exams span{font:800 14px var(--ui);padding:8px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:var(--ink2)}
+@media (max-width:560px){.exams{display:grid;grid-template-columns:1fr 1fr}.exams span{text-align:center}}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
 .cta .web{font-weight:800;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;min-height:44px}
 .cta .web b{background:#FFD45C;color:#2A1A00;border-radius:999px;padding:3px 9px;font-size:13px}
@@ -323,7 +324,7 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="exams"><span>B1 Preliminary</span><span>B2 First</span><span>C1 Advanced</span></div>
+      <div class="exams"><span>B1 Preliminary</span><span>B2 First</span><span>C1 Advanced</span><span>C2 Proficiency</span></div>
       <h1 data-t="h1">Pass your <em>Cambridge</em> exam.</h1>
       <p class="lead" data-t="hero_sub">Ten minutes a day with Lozzy. Timed mock tests in the real format, and AI writing tips that show you how to make your own answer stronger.</p>
       <div class="cta">
@@ -362,6 +363,7 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
         <button type="button" role="tab" data-ex="b1" aria-selected="false">B1</button>
         <button type="button" role="tab" data-ex="b2" aria-selected="true">B2</button>
         <button type="button" role="tab" data-ex="c1" aria-selected="false">C1</button>
+        <button type="button" role="tab" data-ex="c2" aria-selected="false">C2</button>
       </div>
       <div class="q-kicker" id="qk"></div>
       <p class="q-text" id="qt"></p>
@@ -386,7 +388,7 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
   <div class="inside reveal">
     <figure><div class="ph"><img src="img/mock/08-learn.webp" alt="" width="426" height="880" loading="lazy"></div><figcaption><b data-t="s_learn">A road of lessons</b><span data-t="s_learn2">Unit by unit, each ending with a real exam task</span></figcaption></figure>
     <figure><div class="ph"><img src="img/mock/02-season.webp" alt="" width="426" height="880" loading="lazy"></div><figcaption><b data-t="s_lesson">A season every month</b><span data-t="s_lesson2">A road of rewards, new lessons and looks for Lozzy</span></figcaption></figure>
-    <figure><div class="ph"><img src="img/mock/06-tests.webp" alt="" width="426" height="880" loading="lazy"></div><figcaption><b data-t="s_tests">Mock tests on the clock</b><span data-t="s_tests2">Ten of every paper for each exam</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/mock/06-tests.webp" alt="" width="426" height="880" loading="lazy"></div><figcaption><b data-t="s_tests">Mock tests on the clock</b><span data-t="s_tests2">Fifteen of every paper for each exam</span></figcaption></figure>
     <figure><div class="ph"><img src="img/mock/05-advent.webp" alt="" width="426" height="880" loading="lazy"></div><figcaption><b data-t="s_album">Something new every day</b><span data-t="s_album2">Calendars, chests and a word album to fill</span></figcaption></figure>
     <figure><div class="ph"><img src="img/mock/10-me.webp" alt="" width="426" height="880" loading="lazy"></div><figcaption><b data-t="s_me">Your level and your score</b><span data-t="s_me2">See where you stand every week</span></figcaption></figure>
   </div>
@@ -435,15 +437,15 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
       <h2 data-t="p_h">Everything the exam asks of you.</h2>
     </div>
     <div class="grid4">
-      <div class="card paper reveal"><img src="img/v24/book.webp" alt=""><div><h3 data-t="p1">Reading and Use of English</h3><p data-t="p1p">Ten full mock papers per exam, and every part on its own. Sit it timed like the real paper, or part by part with hints.</p></div></div>
+      <div class="card paper reveal"><img src="img/v24/book.webp" alt=""><div><h3 data-t="p1">Reading and Use of English</h3><p data-t="p1p">Fifteen full mock papers per exam, and every part on its own. Sit it timed like the real paper, or part by part with hints.</p></div></div>
       <div class="card paper reveal"><img src="img/v24/headphones.webp" alt=""><div><h3 data-t="p2">Listening</h3><p data-t="p2p">Original recordings in British voices. Two plays, like the real thing, then the full transcript and the reason behind every answer.</p></div></div>
       <div class="card paper reveal"><img src="img/v24/pen.webp" alt=""><div><h3 data-t="p3">Writing</h3><p data-t="p3p">Write your answer, then get practice tips from an AI tutor: what works, what to fix, and your own answer rewritten in stronger English. Tips for practice only, never an official mark.</p></div></div>
       <div class="card paper reveal"><img src="img/v24/mic.webp" alt=""><div><h3 data-t="p4">Speaking</h3><p data-t="p4p">Practise all four parts out loud with an AI conversation partner, with a second speaker in Part 3. Afterwards you get the transcript and tips on what you said.</p></div></div>
     </div>
     <div class="numbers reveal">
-      <div><b>10</b><span data-t="n1">mock tests of every paper</span></div>
-      <div><b>1,397</b><span data-t="n2">original recordings</span></div>
-      <div><b>78</b><span data-t="n3">lesson units</span></div>
+      <div><b>15</b><span data-t="n1">mock tests of every paper</span></div>
+      <div><b>2,282</b><span data-t="n2">original recordings</span></div>
+      <div><b>200</b><span data-t="n3">lesson units</span></div>
       <div><b>16</b><span data-t="n4">interface languages</span></div>
     </div>
     <p class="original reveal" data-t="orig">All original. Written in the exam format, never copied from real papers.</p>
@@ -478,7 +480,7 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
         <ul>
           <li data-t="f1">Every lesson and Smart review</li>
           <li data-t="f2">Mock Test 1 of every paper, for every exam</li>
-          <li data-t="f3">AI writing tips once a week</li>
+          <li data-t="f3">AI writing tips once a month</li>
           <li data-t="f4">Streaks, seasons, the word album and Lozzy</li>
         </ul>
         <a class="pill glass" href="links/" data-t="free_btn">Download the app</a>
@@ -488,7 +490,7 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
         <h3>Plus</h3>
         <div class="price"><b>€39.99</b><span data-t="per_year">a year</span><s data-t="app_price">€49.99 in the app</s></div>
         <ul>
-          <li data-t="pl1">All 10 mock tests of every paper</li>
+          <li data-t="pl1">All 15 mock tests of every paper</li>
           <li data-t="pl2">AI writing tips, 5 a day</li>
           <li data-t="pl3">AI speaking practice partner</li>
           <li data-t="pl4">Unlimited energy and every season pass</li>
@@ -526,6 +528,7 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
           <button type="button" role="radio" aria-checked="false" data-exam="b1">B1<span> Preliminary</span></button>
           <button type="button" role="radio" aria-checked="true" data-exam="b2">B2<span> First</span></button>
           <button type="button" role="radio" aria-checked="false" data-exam="c1">C1<span> Advanced</span></button>
+          <button type="button" role="radio" aria-checked="false" data-exam="c2">C2<span> Proficiency</span></button>
         </div>
         <div class="nl-row">
           <input id="nl-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com" aria-label="Email address" maxlength="254">
@@ -580,7 +583,7 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
     try_next:"Další otázka", try_app:"Pokračuj v aplikaci",
     in_kicker:"Uvnitř aplikace", in_h:"Klidná, přehledná a opravdu zábavná.", in_sub:"Na Domů tě vždycky čeká další krok. Všechno ostatní je na jedno klepnutí.",
     s_learn:"Cesta lekcí", s_learn2:"Jednotka po jednotce, každá končí úlohou ze zkoušky", s_lesson:"Každý měsíc sezóna", s_lesson2:"Cesta odměn, nové lekce a vzhledy pro Lozzyho",
-    s_tests:"Testy na čas", s_tests2:"Deset od každé části pro každou zkoušku", s_album:"Každý den něco nového", s_album2:"Kalendáře, truhly a album slovíček", s_me:"Tvoje úroveň a skóre", s_me2:"Každý týden víš, kde stojíš",
+    s_tests:"Testy na čas", s_tests2:"Patnáct od každé části pro každou zkoušku", s_album:"Každý den něco nového", s_album2:"Kalendáře, truhly a album slovíček", s_me:"Tvoje úroveň a skóre", s_me2:"Každý týden víš, kde stojíš",
     d_kicker:"Deset minut denně", d_h:"Dost krátké, aby se to dalo. Dost chytré, aby to mělo smysl.",
     d1:"Jedna věc na dnešek", d1p:"Otevřeš aplikaci a další krok tě čeká. Žádné plánování, žádné vybírání.",
     d2:"Chyby se vracejí", d2p:"Za den, pak za dva, čtyři, osm. Těsně předtím, než bys je zapomněl.",
@@ -588,15 +591,15 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
     sc_kicker:"Poctivé skóre", sc_h:"Znej svou známku dřív než u zkoušky.", sc_p:"Zkušební testy na čas ve skutečném formátu, převedené podle tabulek, které Cambridge zveřejňuje pro cvičné testy. Pak uvidíš, kde ti utekly body, a procvičíš přesně to.",
     sc_card:"Kdybys psal B2 First dnes", sc_pass:"Čára je hranice úspěchu, 160.", m1:"Tvoření slov: záporné předpony", m2:"Text s mezerami: odkazovací slova", m3:"Nestihnutá část 7", m4n:"4 body", m3n:"3 body", sc_sample:"Ukázkový student, ze 3 z 5 částí.",
     p_kicker:"Všechny čtyři části v jedné aplikaci", p_h:"Všechno, co po tobě zkouška chce.",
-    p1:"Čtení a Use of English", p1p:"Deset celých zkušebních testů pro každou zkoušku a každá část zvlášť. Na čas jako u zkoušky, nebo po částech s nápovědou.",
+    p1:"Čtení a Use of English", p1p:"Patnáct celých zkušebních testů pro každou zkoušku a každá část zvlášť. Na čas jako u zkoušky, nebo po částech s nápovědou.",
     p2:"Poslech", p2p:"Vlastní nahrávky s britskými hlasy. Dvakrát, jako naostro, pak celý přepis a vysvětlení každé odpovědi.",
     p3:"Psaní", p3p:"Napiš odpověď a AI lektor ti dá tipy: co funguje, co opravit a tvou vlastní odpověď přepsanou lepší angličtinou. Jen na procvičení, nikdy oficiální hodnocení.",
     p4:"Mluvení", p4p:"Procvič všechny čtyři části nahlas s AI partnerem, v části 3 s dalším mluvčím. Pak dostaneš přepis a tipy k tomu, co jsi řekl.",
     n1:"zkušebních testů od každé části", n2:"vlastních nahrávek", n3:"jednotek lekcí", n4:"jazyků rozhraní", orig:"Všechno vlastní. Psané ve formátu zkoušky, nikdy kopírované z ostrých testů.",
         plus_h:"Kup ho tady a rozdíl si nech.", plus_sub:"Stejné Plus jako v aplikaci, na rok a levněji. V aplikaci se zapne, jakmile se přihlásíš.",
-    free:"Zdarma", f1:"Všechny lekce a chytré opakování", f2:"Zkušební test 1 od každé části pro každou zkoušku", f3:"AI tipy k psaní jednou týdně", f4:"Série, sezóny, album slovíček a Lozzy", free_btn:"Stáhnout aplikaci",
+    free:"Zdarma", f1:"Všechny lekce a chytré opakování", f2:"Zkušební test 1 od každé části pro každou zkoušku", f3:"AI tipy k psaní jednou měsíčně", f4:"Série, sezóny, album slovíček a Lozzy", free_btn:"Stáhnout aplikaci",
     save_web:"Cena na webu · o 10 € méně", per_year:"za rok", app_price:"v aplikaci 49,99 €",
-    pl1:"Všech 10 zkušebních testů od každé části", pl2:"AI tipy k psaní, 5 denně", pl3:"AI partner na procvičení mluvení", pl4:"Neomezená energie a každý sezónní pass",
+    pl1:"Všech 15 zkušebních testů od každé části", pl2:"AI tipy k psaní, 5 denně", pl3:"AI partner na procvičení mluvení", pl4:"Neomezená energie a každý sezónní pass",
     plus_btn:"Koupit Plus na webu", plus_note:"Jedna platba za rok. Zrušit můžeš kdykoli.",
     faq_h:"Férové otázky", q1:"Proč je Plus na webu levnější?", a1:"App Store si bere podíl z každého nákupu v aplikaci. Když koupíš tady, žádný takový podíl není, takže je cena nižší. Dostaneš úplně stejné Plus.",
     q2:"Koupil jsem na webu. Jak dostanu Plus do aplikace?", a2:"Přihlas se v aplikaci stejným účtem Apple nebo Google, který jsi použil tady. Plus se zapne samo, na všech zařízeních.",
@@ -643,6 +646,11 @@ footer a{color:var(--ink2);text-decoration:none;font-weight:700;margin-right:16p
       { k: "Use of English Part 1", s: "The new policy came ___ heavy criticism from teachers.", o: ["under", "into", "over", "across"], a: 0, x: "come under criticism = be criticised. A fixed collocation.", xc: "come under criticism = být kritizován. Pevná kolokace." },
       { k: "Use of English Part 4", s: "Not until the results came out ___ how well she had done.", o: ["did she realise", "she realised", "she did realise", "had realised she"], a: 0, x: "Not until… at the start needs inversion: did she realise.", xc: "Not until… na začátku věty vyžaduje inverzi: did she realise." },
       { k: "Use of English Part 3", s: "His ___ to compromise ended the talks. (WILLING)", o: ["unwillingness", "willingness", "unwilling", "unwillingly"], a: 0, x: "A noun after 'His', and the meaning is negative: the talks ended.", xc: "Po „His“ potřebujeme podstatné jméno se záporným významem: jednání skončilo." }
+    ],
+    c2: [
+      { k: "Use of English Part 2", s: "Little ___ he know that the decision would cost him his career.", o: ["did", "had", "was", "does"], a: 0, x: "Little at the start of a sentence works like a negative adverb: inversion with did + subject + verb.", xc: "Little na začátku věty funguje jako záporné příslovce: inverze s did + podmět + sloveso." },
+      { k: "Use of English Part 1", s: "The rumours turned out to be completely ___ of truth.", o: ["devoid", "lacking", "empty", "absent"], a: 0, x: "devoid of = completely without. It's the only one of the four that takes 'of' in this meaning.", xc: "devoid of = úplně bez. Jako jediné ze čtyř se v tomhle významu pojí s 'of'." },
+      { k: "Use of English Part 3", s: "Despite her ___ manner, she was a formidable negotiator. (ASSUME)", o: ["unassuming", "unassumed", "assumed", "unassumingly"], a: 0, x: "An adjective before 'manner', and the meaning is modest: unassuming = quiet, not showing off.", xc: "Před 'manner' patří přídavné jméno a význam je skromný: unassuming = nenápadný, nevytahuje se." }
     ]
   };
   var ex = "b2", qi = 0, done = false;
